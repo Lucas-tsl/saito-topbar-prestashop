@@ -10,12 +10,12 @@ if (!defined('_PS_VERSION_')) {
     exit;
 }
 
-class PmTopBarSlidesPresenter
+class SaitoTopBarSlidesPresenter
 {
     /**
-     * @param array<string, string> $s réglages (PmTopBarSettings::forLang)
+     * @param array<string, string> $s réglages (SaitoTopBarSettings::forLang)
      *
-     * @return array|null variables « pmtb » du gabarit, null s'il n'y a rien à afficher
+     * @return array|null variables « saitotb » du gabarit, null s'il n'y a rien à afficher
      */
     public static function present(array $s)
     {
@@ -29,8 +29,8 @@ class PmTopBarSlidesPresenter
                 'text_short' => $s['RATING_TEXT_SHORT'],
             ];
         }
-        for ($i = 1; $i <= PmTopBarSettings::MAX_MESSAGES; ++$i) {
-            if (PmTopBarHtmlCleaner::hasText($s['MSG_' . $i])) {
+        for ($i = 1; $i <= SaitoTopBarSettings::MAX_MESSAGES; ++$i) {
+            if (SaitoTopBarHtmlCleaner::hasText($s['MSG_' . $i])) {
                 $slides[] = ['type' => 'promo', 'bg' => $s['BG_PROMO'], 'html' => $s['MSG_' . $i]];
             }
         }

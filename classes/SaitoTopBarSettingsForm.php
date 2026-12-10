@@ -10,18 +10,18 @@ if (!defined('_PS_VERSION_')) {
     exit;
 }
 
-class PmTopBarSettingsForm
+class SaitoTopBarSettingsForm
 {
-    const SUBMIT = 'submitPmTopBar';
+    const SUBMIT = 'submitSaitoTopBar';
 
-    /** @var PmTopBar */
+    /** @var SaitoTopBar */
     private $module;
 
     /** @var string Module::$table et Module::$identifier sont protégées : le module les transmet */
     private $table;
     private $identifier;
 
-    public function __construct(PmTopBar $module, $table, $identifier)
+    public function __construct(SaitoTopBar $module, $table, $identifier)
     {
         $this->module = $module;
         $this->table = $table;
@@ -32,6 +32,9 @@ class PmTopBarSettingsForm
     public function render()
     {
         $message = Tools::isSubmit(self::SUBMIT) ? $this->process() : '';
+        if (SaitoTopBarLegacyImport::legacyModuleEnabled()) {
+            $message .= $this->module->displayWarning($this->l('L\'ancien module « pmtopbar » est encore actif : désinstallez-le pour ne pas afficher deux barres. Ses réglages ont été repris à l\'installation.'));
+        }
 
         return $message . $this->helper()->generateForm([$this->form()]) . $this->credit();
     }
@@ -43,8 +46,8 @@ class PmTopBarSettingsForm
 
         return '<p class="text-muted small text-center" style="margin-top:8px;opacity:.8">' . sprintf(
             $this->l('Module créé par %1$s · %2$s'),
-            sprintf($link, PmTopBar::AUTHOR_URL, 'Lucas Troteseil'),
-            sprintf($link, PmTopBar::DOC_URL, $this->l('Documentation'))
+            sprintf($link, SaitoTopBar::AUTHOR_URL, 'Lucas Troteseil'),
+            sprintf($link, SaitoTopBar::DOC_URL, $this->l('Documentation'))
         ) . '</p>';
     }
 
@@ -52,11 +55,11 @@ class PmTopBarSettingsForm
     {
         $values = [];
         $errors = [];
-        foreach (PmTopBarSettings::fields() as $name => $def) {
-            $key = PmTopBarSettings::PREFIX . $name;
-            $ids = empty($def[2]) ? [null] : PmTopBarSettings::langIds();
+        foreach (SaitoTopBarSettings::fields() as $name => $def) {
+            $key = SaitoTopBarSettings::PREFIX . $name;
+            $ids = empty($def[2]) ? [null] : SaitoTopBarSettings::langIds();
             foreach ($ids as $id) {
-                list($value, $error) = PmTopBarValidator::check($def[0], Tools::getValue($id === null ? $key : $key . '_' . $id));
+                list($value, $error) = SaitoTopBarValidator::check($def[0], Tools::getValue($id === null ? $key : $key . '_' . $id));
                 if ($error !== null) {
                     $errors[$error . $name] = $this->errorMessage($error, $name);
                 } elseif ($id === null) {
@@ -69,7 +72,7 @@ class PmTopBarSettingsForm
         if ($errors) {
             return $this->module->displayError(implode('<br>', $errors));
         }
-        PmTopBarSettings::save($values);
+        SaitoTopBarSettings::save($values);
 
         return $this->module->displayConfirmation($this->l('Réglages enregistrés. Videz le cache si la barre ne change pas.'));
     }
@@ -92,11 +95,11 @@ class PmTopBarSettingsForm
         $inputs = [
             'ACTIVE' => ['switch', $this->l('Afficher la barre'), $this->l('Pensez à désactiver le module « Bannière d\'information » (infobanner) pour ne pas afficher deux bandeaux.')],
             'RATING' => ['text', $this->l('Note moyenne'), $this->l('Ex. 4,8. Mettre 0 pour masquer les étoiles.'), ['class' => 'fixed-width-sm', 'suffix' => '/ 5']],
-            'RATING_TEXT' => ['text', $this->l('Texte de réassurance'), $this->l('Ex. « Nos clients nous font confiance depuis 1985 ».')],
+            'RATING_TEXT' => ['text', $this->l('Texte de réassurance'), $this->l('Ex. « Des milliers de clients satisfaits ».')],
             'RATING_TEXT_SHORT' => ['text', $this->l('Texte court (mobile)'), $this->l('Affiché sous 768 px pour tenir sur une ligne. Laisser vide pour garder le texte complet.')],
             'RATING_LINK' => ['text', $this->l('Lien des avis (facultatif)'), $this->l('Page des avis clients : https://… ou /chemin. Vide = pas de lien.')],
         ];
-        for ($i = 1; $i <= PmTopBarSettings::MAX_MESSAGES; ++$i) {
+        for ($i = 1; $i <= SaitoTopBarSettings::MAX_MESSAGES; ++$i) {
             $inputs['MSG_' . $i] = [
                 'textarea',
                 sprintf($this->l('Message promo n° %d'), $i),
@@ -125,7 +128,7 @@ class PmTopBarSettingsForm
     {
         $fields = [];
         foreach ($this->inputs() as $name => $in) {
-            $field = ['type' => $in[0], 'label' => $in[1], 'name' => PmTopBarSettings::PREFIX . $name, 'lang' => PmTopBarSettings::isLang($name)];
+            $field = ['type' => $in[0], 'label' => $in[1], 'name' => SaitoTopBarSettings::PREFIX . $name, 'lang' => SaitoTopBarSettings::isLang($name)];
             if (!empty($in[2])) {
                 $field['desc'] = $in[2];
             }
@@ -160,7 +163,7 @@ class PmTopBarSettingsForm
             . '&configure=' . $this->module->name . '&tab_module=' . $this->module->tab . '&module_name=' . $this->module->name;
         $helper->token = Tools::getAdminTokenLite('AdminModules');
         $helper->tpl_vars = [
-            'fields_value' => PmTopBarSettings::formValues(),
+            'fields_value' => SaitoTopBarSettings::formValues(),
             'languages' => $context->controller->getLanguages(),
             'id_language' => $context->language->id,
         ];
@@ -170,6 +173,6 @@ class PmTopBarSettingsForm
 
     private function l($string)
     {
-        return $this->module->l($string, 'pmtopbar');
+        return $this->module->l($string, 'saitotopbar');
     }
 }

@@ -10,7 +10,7 @@ if (!defined('_PS_VERSION_')) {
     exit;
 }
 
-class PmTopBarValidator
+class SaitoTopBarValidator
 {
     const MAX_INTERVAL = 30;
 
@@ -45,7 +45,7 @@ class PmTopBarValidator
                     ? [strtoupper($value), null]
                     : [null, 'color'];
             case 'html':
-                return [PmTopBarHtmlCleaner::clean($value), null];
+                return [SaitoTopBarHtmlCleaner::clean($value), null];
             default: // text
                 return [trim(strip_tags((string) $value)), null];
         }

@@ -1,11 +1,17 @@
-# pmtopbar : barre d'information défilante pour PrestaShop
+# Saito Top Bar pour PrestaShop
 
-Module PrestaShop qui remplace la top bar par une seule barre défilante. La note des avis clients
-(étoiles, note et phrase de réassurance) y alterne avec vos messages promotionnels. On passe d'une
-diapositive à l'autre avec les chevrons, d'un balayage au doigt, ou on laisse le défilement automatique.
+Module PrestaShop de la famille Saito. Il remplace la top bar du thème par une seule barre défilante,
+où la note des avis clients (étoiles, note et phrase de réassurance) alterne avec vos messages
+promotionnels. On passe d'une diapositive à l'autre avec les chevrons, d'un balayage au doigt, ou on
+laisse le défilement automatique.
 
-Conçu et développé par [Lucas Troteseil](https://lucas-troteseil.fr/) pour la boutique
-[Physiomins](https://www.physiomins.com).
+Compatible PrestaShop 1.7.6 à 8.x, PHP 7.4 à 8.3. Aucune dépendance JavaScript.
+
+## En production : Physiomins
+
+Le module a été conçu pour la boutique [Physiomins](https://www.physiomins.com), où il a remplacé le
+bandeau « infobanner » et la top bar du thème. Les captures ci-dessous viennent de cette boutique, avec
+sa charte (fonds beige, police Montserrat).
 
 | Ordinateur, avis | Ordinateur, message promo |
 |---|---|
@@ -14,6 +20,9 @@ Conçu et développé par [Lucas Troteseil](https://lucas-troteseil.fr/) pour la
 | Mobile, avis (texte court) | Mobile, message promo |
 |---|---|
 | <img src="docs/screenshots/mobile-avis.png" alt="Barre sur mobile, note des avis" width="390"> | <img src="docs/screenshots/mobile-promo.png" alt="Barre sur mobile, message promo" width="390"> |
+
+Jusqu'à la version 1.0.2, le module s'appelait `pmtopbar`. Il a pris le nom `saitotopbar` en 2.0.0
+(voir [Passer de pmtopbar à saitotopbar](#passer-de-pmtopbar-à-saitotopbar)).
 
 ## Fonctionnalités
 
@@ -33,44 +42,66 @@ Conçu et développé par [Lucas Troteseil](https://lucas-troteseil.fr/) pour la
 - À l'enregistrement, le module retire du HTML collé les `aria-hidden`, les classes, les `data-*` et les
   scripts. Un texte copié depuis une page web ou une interface de chat peut sinon rester invisible aux
   lecteurs d'écran.
-- À l'installation, le message et la couleur du module « infobanner » deviennent le message n° 1.
+- À l'installation, le message et la couleur du module « infobanner » deviennent le message n° 1, et les
+  réglages de l'ancien module `pmtopbar` sont repris s'ils existent.
 
 ## Compatibilité
 
 | | |
 |---|---|
 | PrestaShop | 1.7.6 à 8.x (testé sur 8.2.7) |
-| PHP | 7.4 à 8.1 (syntaxe vérifiée sur 7.4 et 8.1) |
+| PHP | 7.4 à 8.3 (syntaxe et tests vérifiés par la CI sur 7.4, 8.1 et 8.3) |
 | Thème | tout thème qui appelle le hook `displayBanner` (Classic et dérivés) |
 | Dépendances | aucune : JavaScript natif, sans jQuery ni bibliothèque de carrousel |
 
 ## Installation
 
-1. Télécharger `pmtopbar-x.y.z.zip` depuis la page [Releases](https://github.com/Lucas-tsl/pmtopbar/releases).
+1. Télécharger `saitotopbar-x.y.z.zip` depuis la page
+   [Releases](https://github.com/Lucas-tsl/saito-topbar-prestashop/releases) (ou l'artefact de la CI).
 2. Dans le back-office : Modules › Gestionnaire de modules › Installer un module, puis déposer le zip.
 3. Si le module Bannière d'information (infobanner) est actif, le désactiver, sinon deux bandeaux s'affichent.
 4. Paramètres avancés › Performances › Vider le cache.
 
-Par FTP, on peut aussi copier le dossier `pmtopbar/` dans `modules/`, puis installer le module depuis le
-gestionnaire de modules.
+Par FTP, on peut aussi copier le dossier `saitotopbar/` dans `modules/`, puis installer le module depuis
+le gestionnaire de modules.
+
+## Passer de pmtopbar à saitotopbar
+
+Pour PrestaShop, `saitotopbar` est un nouveau module : il ne remplace pas `pmtopbar` comme une mise à jour.
+
+1. Installer `saitotopbar` **sans désinstaller `pmtopbar` avant** : à l'installation, chaque réglage
+   `PMTOPBAR_*` encore présent est recopié sur la clé `SAITOTOPBAR_*` correspondante (textes par langue,
+   messages, couleurs, délai). Ces réglages priment sur ceux d'infobanner.
+2. Désinstaller `pmtopbar`. Tant qu'il est actif, la page de réglages de `saitotopbar` affiche un
+   avertissement, car deux barres s'afficheraient.
+3. Si le thème utilisait une police de gras à part (Montserrat chez Physiomins), la redéfinir dans le
+   CSS du thème, la barre ne l'impose plus :
+
+   ```css
+   .saito-topbar { --saitotb-font-bold: montserrat-bold, sans-serif; }
+   ```
+
+4. Les sélecteurs CSS passent de `.pm-topbar…` à `.saito-topbar…`. Une surcharge de thème qui ciblait les
+   anciennes classes doit être renommée.
 
 ## Réglages
 
-Modules › Barre d'information défilante › Configurer
+Modules › Saito Top Bar › Configurer
 
 | Réglage | Par défaut | Remarque |
 |---|---|---|
 | Afficher la barre | Oui | |
 | Note moyenne | 4,8 | de 0 à 5, avec une virgule ou un point ; 0 masque les étoiles |
-| Texte de réassurance | « Nos clients nous font confiance depuis 1985 » | par langue |
-| Texte court (mobile) | « Clients satisfaits depuis 1985 » | affiché sous 768 px ; laissé vide, le texte complet s'affiche |
+| Texte de réassurance | « Des milliers de clients satisfaits » | par langue |
+| Texte court (mobile) | « Clients satisfaits » | affiché sous 768 px ; laissé vide, le texte complet s'affiche |
 | Lien des avis | aucun | `https://…` ou `/chemin` ; recommandé (voir la partie SEO) |
 | Messages promo 1 à 4 | message d'infobanner | un message vide n'est pas affiché |
 | Défilement automatique | 5 s | de 0 à 30 ; à 0, seuls les chevrons font défiler |
-| Fond des avis, fond des promos | `#DCC7B7`, `#F2E9E2` | |
+| Fond des avis, fond des promos | `#E5E7EB`, `#F3F4F6` | |
 | Texte et chevrons, étoiles | `#000000`, `#000000` | gardez un contraste d'au moins 3:1 pour les étoiles |
 
-Les valeurs par défaut suivent la charte Physiomins. Tout se modifie dans le back-office.
+La police vient du thème. Variable CSS facultative : `--saitotb-font-bold`, pour un thème dont le gras
+est une police à part.
 
 ## Accessibilité
 
@@ -100,48 +131,53 @@ Les valeurs par défaut suivent la charte Physiomins. Tout se modifie dans le ba
 ## Développement
 
 ```bash
-python3 bin/build.py          # → dist/pmtopbar-<version>.zip (dossier pmtopbar/ prêt à installer)
+php tests/run.php        # logique pure, sans PrestaShop
+python3 bin/build.py     # → dist/saitotopbar-<version>.zip (dossier saitotopbar/ prêt à installer)
 ```
+
+La CI (`.github/workflows/ci.yml`) vérifie la syntaxe PHP sur 7.4, 8.1 et 8.3, lance les tests, vérifie
+le JavaScript, puis publie le zip en artefact.
 
 Pour publier une version :
 
-1. Mettre à jour `$this->version` dans `pmtopbar.php`, ainsi que `CHANGELOG.md`.
-2. Construire le zip, commiter, puis taguer : `git tag -a vX.Y.Z -m "pmtopbar X.Y.Z"`.
+1. Mettre à jour `$this->version` dans `saitotopbar.php`, ainsi que `CHANGELOG.md`.
+2. Construire le zip, commiter, puis taguer : `git tag -a vX.Y.Z -m "saitotopbar X.Y.Z"`.
 3. `git push origin main --tags`
-4. `gh release create vX.Y.Z dist/pmtopbar-X.Y.Z.zip --title "pmtopbar X.Y.Z" --notes-file <notes>`
+4. `gh release create vX.Y.Z dist/saitotopbar-X.Y.Z.zip --title "Saito Top Bar X.Y.Z" --notes-file <notes>`
 
-La page de réglages du module affiche aussi l'adresse de cette documentation (constante
-`PmTopBar::DOC_URL` dans `pmtopbar.php`). Si le dépôt change d'adresse, il faut la mettre à jour.
+La page de réglages du module affiche l'adresse de cette documentation (constante
+`SaitoTopBar::DOC_URL` dans `saitotopbar.php`). Si le dépôt change d'adresse, il faut la mettre à jour.
 
 ## Structure
 
 ```
-pmtopbar.php                              point d'entrée : installation, hooks displayHeader / displayBanner
-classes/PmTopBarSettings.php              schéma unique des réglages (type, défaut, multilingue) + lecture / écriture
-classes/PmTopBarValidator.php             validation et normalisation d'une saisie selon son type (pur)
-classes/PmTopBarHtmlCleaner.php           nettoyage du HTML collé, détection d'un message vide (pur)
-classes/PmTopBarInfobannerImport.php      reprise du message et de la couleur du module infobanner
-classes/PmTopBarSlidesPresenter.php       réglages → variables du gabarit (pur)
-classes/PmTopBarSettingsForm.php          page de réglages du back-office (HelperForm)
-views/templates/hook/topbar.tpl           gabarit de la barre
-views/css/pmtopbar.css                    styles (une ligne, mobile, réduction des animations)
-views/js/pmtopbar.js                      chevrons, balayage, défilement automatique
-tests/run.php                             tests de la logique pure, sans PrestaShop
-bin/build.py                              construction du zip de release
-docs/screenshots/                         captures de la documentation
+saitotopbar.php                              point d'entrée : installation, hooks displayHeader / displayBanner
+classes/SaitoTopBarSettings.php              schéma unique des réglages (type, défaut, multilingue) + lecture / écriture
+classes/SaitoTopBarValidator.php             validation et normalisation d'une saisie selon son type (pur)
+classes/SaitoTopBarHtmlCleaner.php           nettoyage du HTML collé, détection d'un message vide (pur)
+classes/SaitoTopBarInfobannerImport.php      reprise du message et de la couleur du module infobanner
+classes/SaitoTopBarLegacyImport.php          reprise des réglages de l'ancien module pmtopbar
+classes/SaitoTopBarSlidesPresenter.php       réglages → variables du gabarit (pur)
+classes/SaitoTopBarSettingsForm.php          page de réglages du back-office (HelperForm)
+views/templates/hook/topbar.tpl              gabarit de la barre
+views/css/saitotopbar.css                    styles (une ligne, mobile, réduction des animations)
+views/js/saitotopbar.js                      chevrons, balayage, défilement automatique
+tests/run.php                                tests de la logique pure, sans PrestaShop
+bin/build.py                                 construction du zip de release
+docs/screenshots/                            captures de la documentation (boutique Physiomins)
 ```
 
-Pour ajouter un réglage, il suffit d'une ligne dans `PmTopBarSettings::fields()` : l'installation, la
-désinstallation, l'enregistrement et les valeurs du formulaire en découlent. Il reste à écrire son libellé
-dans `PmTopBarSettingsForm::inputs()`, puis à l'utiliser dans `PmTopBarSlidesPresenter` et le gabarit.
+Pour ajouter un réglage, il suffit d'une ligne dans `SaitoTopBarSettings::fields()` : l'installation, la
+désinstallation, l'enregistrement, les valeurs du formulaire et la reprise de pmtopbar en découlent. Il
+reste à écrire son libellé dans `SaitoTopBarSettingsForm::inputs()`, puis à l'utiliser dans
+`SaitoTopBarSlidesPresenter` et le gabarit.
 
 ## Tests
 
-```bash
-php tests/run.php        # validation, nettoyage HTML, import infobanner, diapositives — sans PrestaShop
-```
+`php tests/run.php` lance 55 tests : validation, nettoyage HTML, import infobanner, reprise de pmtopbar,
+diapositives, sans PrestaShop.
 
-Le module a aussi été testé dans une boutique PrestaShop 8.2.7 sous PHP 8.1 : installation,
+La version 1.0.x a aussi été testée dans une boutique PrestaShop 8.2.7 sous PHP 8.1 : installation,
 désinstallation, reprise d'infobanner et rendu. Dans le navigateur, Playwright a vérifié à 390, 768 et
 1366 px les chevrons, le clavier, le balayage, le défilement automatique, la pause au survol et le fait
 que la barre ne reste pas fixée en haut.

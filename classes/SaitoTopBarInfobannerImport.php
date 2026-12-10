@@ -11,9 +11,9 @@ if (!defined('_PS_VERSION_')) {
     exit;
 }
 
-class PmTopBarInfobannerImport
+class SaitoTopBarInfobannerImport
 {
-    /** Surcharges des valeurs par défaut, prêtes pour PmTopBarSettings::installDefaults(). */
+    /** Surcharges des valeurs par défaut, prêtes pour SaitoTopBarSettings::installDefaults(). */
     public static function overrides()
     {
         $overrides = [];
@@ -21,7 +21,7 @@ class PmTopBarInfobannerImport
         if ($messages) {
             $overrides['MSG_1'] = $messages;
         }
-        list($color, $error) = PmTopBarValidator::check('color', (string) Configuration::get('ib_banner_bg_color'));
+        list($color, $error) = SaitoTopBarValidator::check('color', (string) Configuration::get('ib_banner_bg_color'));
         if ($error === null) {
             $overrides['BG_PROMO'] = $color;
         }
@@ -42,7 +42,7 @@ class PmTopBarInfobannerImport
         }
         $out = [];
         foreach ($texts as $id => $html) {
-            $out[(int) $id] = PmTopBarHtmlCleaner::clean($html);
+            $out[(int) $id] = SaitoTopBarHtmlCleaner::clean($html);
         }
 
         return $out;

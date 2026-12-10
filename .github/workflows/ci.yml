@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  php:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        # 7.4 : minimum supporté ; 8.1 : PrestaShop 8 ; 8.3 : contrôle avant PrestaShop 9.
+        php: ['7.4', '8.1', '8.3']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+      - name: php -l sur tous les fichiers PHP
+        run: find . -name "*.php" -not -path "./.git/*" -print0 | xargs -0 -n1 php -l
+      - name: Tests sans PrestaShop
+        run: php tests/run.php
+
+  js:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Syntaxe JS
+        run: node --check views/js/saitotopbar.js
+
+  zip:
+    runs-on: ubuntu-latest
+    needs: [php, js]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Zip installable
+        run: python3 bin/build.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: saitotopbar
+          path: dist/*.zip

@@ -12,7 +12,7 @@ if (!defined('_PS_VERSION_')) {
     exit;
 }
 
-class PmTopBarHtmlCleaner
+class SaitoTopBarHtmlCleaner
 {
     const SCRIPTS = '#<script\b[^>]*>.*?</script>#is';
     const JUNK_ATTRIBUTES = '/\s(?:aria-hidden|class|dir|role|data-[a-z0-9_-]+|aria-(?:label|describedby|busy))="[^"]*"/i';

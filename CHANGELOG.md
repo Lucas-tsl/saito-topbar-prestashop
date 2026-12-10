@@ -2,6 +2,25 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions [SemVer](https://semver.org/lang/fr/).
 
+## [2.0.0] - 2026-12-10
+
+Le module rejoint la famille Saito : `pmtopbar` devient `saitotopbar` (Saito Top Bar).
+
+### Modifié
+- Nom technique `saitotopbar`, classes `SaitoTopBar…`, clés de configuration `SAITOTOPBAR_*`, classes CSS
+  `.saito-topbar…`, variables CSS `--saitotb-…`. Pour PrestaShop, c'est un nouveau module.
+- Valeurs par défaut neutres (texte de réassurance, fonds gris clair) à la place de la charte Physiomins.
+- La police de gras n'est plus imposée (`montserrat-bold`) : la barre suit le thème, et la variable
+  `--saitotb-font-bold` permet de la redéfinir.
+- Le dépôt devient `saito-topbar-prestashop` ; le lien de documentation de la page de réglages suit.
+
+### Ajouté
+- Reprise des réglages `PMTOPBAR_*` de l'ancien module à l'installation. Ils priment sur ceux d'infobanner.
+- Avertissement dans la page de réglages tant que `pmtopbar` est actif.
+- Logo Saito dans le gestionnaire de modules.
+- CI GitHub : syntaxe PHP 7.4, 8.1 et 8.3, tests, syntaxe JS, zip en artefact.
+- 4 tests (55 au total).
+
 ## [1.0.2] - 2026-11-30
 
 ### Modifié

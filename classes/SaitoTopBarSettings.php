@@ -11,9 +11,9 @@ if (!defined('_PS_VERSION_')) {
     exit;
 }
 
-class PmTopBarSettings
+class SaitoTopBarSettings
 {
-    const PREFIX = 'PMTOPBAR_';
+    const PREFIX = 'SAITOTOPBAR_';
     const MAX_MESSAGES = 4;
 
     /**
@@ -26,12 +26,12 @@ class PmTopBarSettings
         $fields = [
             'ACTIVE' => ['bool', 1],
             'RATING' => ['rating', '4.8'],
-            'RATING_TEXT' => ['text', 'Nos clients nous font confiance depuis 1985', true],
-            'RATING_TEXT_SHORT' => ['text', 'Clients satisfaits depuis 1985', true],
+            'RATING_TEXT' => ['text', 'Des milliers de clients satisfaits', true],
+            'RATING_TEXT_SHORT' => ['text', 'Clients satisfaits', true],
             'RATING_LINK' => ['url', ''],
             'INTERVAL' => ['int', 5],
-            'BG_RATING' => ['color', '#DCC7B7'],
-            'BG_PROMO' => ['color', '#F2E9E2'],
+            'BG_RATING' => ['color', '#E5E7EB'],
+            'BG_PROMO' => ['color', '#F3F4F6'],
             'COLOR_TEXT' => ['color', '#000000'],
             'COLOR_STARS' => ['color', '#000000'],
         ];

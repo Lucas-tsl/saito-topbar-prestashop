@@ -1,5 +1,5 @@
 /* ----------------------------------------
-PHYSIOMINS — Barre d'information défilante (module pmtopbar)
+Saito Top Bar — barre d'information défilante pour PrestaShop
 @author Lucas Troteseil <https://lucas-troteseil.fr/> · AFL-3.0
 - chevrons précédent / suivant, balayage tactile
 - défilement automatique : pause au survol et au focus, arrêté dès que le
@@ -10,7 +10,7 @@ PHYSIOMINS — Barre d'information défilante (module pmtopbar)
   'use strict';
 
   function init(root) {
-    var slides = root.querySelectorAll('.pm-topbar__slide');
+    var slides = root.querySelectorAll('.saito-topbar__slide');
     if (slides.length < 2) return;
 
     var delay = (parseInt(root.getAttribute('data-interval'), 10) || 0) * 1000;
@@ -40,8 +40,8 @@ PHYSIOMINS — Barre d'information défilante (module pmtopbar)
     function step(n) { manual = true; play(); show(index + n); }
 
     root.addEventListener('click', function (e) {
-      var nav = e.target.closest('.pm-topbar__nav');
-      if (nav) step(nav.classList.contains('pm-topbar__nav--prev') ? -1 : 1);
+      var nav = e.target.closest('.saito-topbar__nav');
+      if (nav) step(nav.classList.contains('saito-topbar__nav--prev') ? -1 : 1);
     });
     root.addEventListener('mouseenter', function () { pause(true); });
     root.addEventListener('mouseleave', function () { pause(false); });
@@ -59,7 +59,7 @@ PHYSIOMINS — Barre d'information défilante (module pmtopbar)
   }
 
   function boot() {
-    var root = document.getElementById('pm-topbar');
+    var root = document.getElementById('saito-topbar');
     if (root) init(root);
   }
 
