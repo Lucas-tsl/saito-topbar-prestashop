@@ -7,6 +7,8 @@ laisse le défilement automatique.
 
 Compatible PrestaShop 1.7.6 à 8.x, PHP 7.4 à 8.3. Aucune dépendance JavaScript.
 
+📖 **Documentation et captures : [lucas-troteseil.fr/saito/saito-topbar](https://lucas-troteseil.fr/saito/saito-topbar)**
+
 ## En production : Physiomins
 
 Le module a été conçu pour la boutique [Physiomins](https://www.physiomins.com), où il a remplacé le
