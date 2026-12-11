@@ -21,6 +21,8 @@ if (!defined('_PS_VERSION_')) {
     exit;
 }
 
+require_once __DIR__ . '/saitohub/load.php';
+
 foreach (['Settings', 'Validator', 'HtmlCleaner', 'InfobannerImport', 'LegacyImport', 'SlidesPresenter', 'SettingsForm'] as $saitotbClass) {
     require_once __DIR__ . '/classes/SaitoTopBar' . $saitotbClass . '.php';
 }
@@ -28,14 +30,14 @@ foreach (['Settings', 'Validator', 'HtmlCleaner', 'InfobannerImport', 'LegacyImp
 class SaitoTopBar extends Module
 {
     /** Documentation publique du module (à mettre à jour si le dépôt change d'adresse) */
-    const DOC_URL = 'https://github.com/Lucas-tsl/saito-topbar-prestashop#readme';
+    const DOC_URL = 'https://lucas-troteseil.fr/saito/saito-topbar';
     const AUTHOR_URL = 'https://lucas-troteseil.fr/';
 
     public function __construct()
     {
         $this->name = 'saitotopbar';
         $this->tab = 'front_office_features';
-        $this->version = '2.0.0';
+        $this->version = '2.1.0';
         $this->author = 'Lucas Troteseil';
         $this->author_uri = self::AUTHOR_URL;
         $this->need_instance = 0;
@@ -56,11 +58,64 @@ class SaitoTopBar extends Module
             && SaitoTopBarSettings::installDefaults(array_replace(
                 SaitoTopBarInfobannerImport::overrides(),
                 SaitoTopBarLegacyImport::overrides()
-            ));
+            ))
+            && $this->installSaitoMenu();
+    }
+
+    /**
+     * Menu Saito du back-office (Personnaliser > Saito > Saito Top Bar),
+     * commun aux modules Saito : voir saitohub/.
+     *
+     * @return bool
+     */
+    public function installSaitoMenu()
+    {
+        $hub = saito_hub();
+
+        return $hub::install($this, ['AdminSaitoTopBar' => ['fr' => 'Saito Top Bar', 'en' => 'Saito Top Bar']]);
+    }
+
+    public function hookDisplayBackOfficeHeader()
+    {
+        $hub = saito_hub();
+
+        return $hub::backOfficeHeader();
+    }
+
+    public function hookActionAdminMenuTabsModifier($params)
+    {
+        // Configuration du module : le menu Saito reste ouvert.
+        $hub = saito_hub();
+        $hub::menuTabs($params['tabs']);
+    }
+
+    public function enable($force_all = false)
+    {
+        if (!parent::enable($force_all)) {
+            return false;
+        }
+        // Le menu Saito, masqué avec un module Saito désactivé, revient.
+        $hub = saito_hub();
+
+        return $hub::enable($this);
+    }
+
+    public function disable($force_all = false)
+    {
+        // Avant parent::disable() (qui masque les onglets du module) : le
+        // menu Saito passe à un autre module Saito actif, s'il y en a un.
+        $hub = saito_hub();
+        $hub::disable($this);
+
+        return parent::disable($force_all);
     }
 
     public function uninstall()
     {
+        // Avant parent::uninstall() : le menu Saito passe à un autre module Saito.
+        $hub = saito_hub();
+        $hub::uninstall($this);
+
         return SaitoTopBarSettings::deleteAll() && parent::uninstall();
     }
 

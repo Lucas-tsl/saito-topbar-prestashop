@@ -2,6 +2,26 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions [SemVer](https://semver.org/lang/fr/).
 
+## [2.1.0] - 2026-12-11
+
+### Ajouté
+- Menu **Personnaliser > Saito** du back-office, commun aux modules Saito pour PrestaShop (comme le menu
+  Saito des plugins WordPress) : tableau de bord des modules Saito, onglet **Saito Top Bar** vers la
+  configuration, documentation. Embarqué dans `saitohub/` (Saito Hub 1.0.2). Le menu reste ouvert sur la
+  configuration du module.
+- Si Saito Top Bar porte le menu et qu'on le désinstalle ou le désactive, un autre module Saito installé
+  le reprend.
+
+### Modifié
+- Le lien « Documentation » de la page de réglages mène à la page du module sur
+  [lucas-troteseil.fr/saito/saito-topbar](https://lucas-troteseil.fr/saito/saito-topbar).
+
+### Licence
+- Le menu Saito embarqué (`saitohub/`, contrôleurs `AdminSaito*`) est sous licence MIT (`saitohub/LICENSE`), le reste du module reste sous AFL-3.0.
+
+### Mise à jour
+- Depuis 2.0.0 : script `upgrade/upgrade-2.1.0.php`, réglages inchangés.
+
 ## [2.0.0] - 2026-12-10
 
 Le module rejoint la famille Saito : `pmtopbar` devient `saitotopbar` (Saito Top Bar).
