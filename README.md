@@ -86,9 +86,22 @@ Pour PrestaShop, `saitotopbar` est un nouveau module : il ne remplace pas `pmtop
 4. Les sélecteurs CSS passent de `.pm-topbar…` à `.saito-topbar…`. Une surcharge de thème qui ciblait les
    anciennes classes doit être renommée.
 
+## Menu Saito du back-office
+
+Le module ajoute le menu **Personnaliser > Saito**, commun aux modules Saito pour PrestaShop
+(Saito Navi, Saito AI Disclosure, Saito Cache, Saito Top Bar) :
+
+- **Tableau de bord** : les modules Saito, installés ou non, avec leur version et un lien vers leurs réglages ;
+- **Saito Top Bar** : ouvre la configuration du module ;
+- **Documentation** : chaque module, sa description et un lien vers sa page sur lucas-troteseil.fr/saito.
+
+Le menu est embarqué dans chaque module (dossier `saitohub/`, copie du dépôt
+[saito-hub](https://github.com/Lucas-tsl/saito-hub)). Il reste en place tant qu'un module Saito
+est installé : si le module qui le porte est désinstallé ou désactivé, un autre module Saito le reprend.
+
 ## Réglages
 
-Modules › Saito Top Bar › Configurer
+Personnaliser › Saito › Saito Top Bar (ou Modules › Saito Top Bar › Configurer)
 
 | Réglage | Par défaut | Remarque |
 |---|---|---|
@@ -147,8 +160,8 @@ Pour publier une version :
 3. `git push origin main --tags`
 4. `gh release create vX.Y.Z dist/saitotopbar-X.Y.Z.zip --title "Saito Top Bar X.Y.Z" --notes-file <notes>`
 
-La page de réglages du module affiche l'adresse de cette documentation (constante
-`SaitoTopBar::DOC_URL` dans `saitotopbar.php`). Si le dépôt change d'adresse, il faut la mettre à jour.
+La page de réglages du module renvoie à la documentation du module sur lucas-troteseil.fr (constante
+`SaitoTopBar::DOC_URL` dans `saitotopbar.php`). Si la page change d'adresse, il faut la mettre à jour.
 
 ## Structure
 
@@ -164,6 +177,9 @@ classes/SaitoTopBarSettingsForm.php          page de réglages du back-office (H
 views/templates/hook/topbar.tpl              gabarit de la barre
 views/css/saitotopbar.css                    styles (une ligne, mobile, réduction des animations)
 views/js/saitotopbar.js                      chevrons, balayage, défilement automatique
+controllers/admin/                           onglets du menu Saito (communs + Saito Top Bar)
+saitohub/                                    menu Saito, copie de saito-hub (ne pas modifier ici)
+upgrade/                                     scripts de mise à jour
 tests/run.php                                tests de la logique pure, sans PrestaShop
 bin/build.py                                 construction du zip de release
 docs/screenshots/                            captures de la documentation (boutique Physiomins)
