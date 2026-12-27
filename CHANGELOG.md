@@ -6,6 +6,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ### Modifié
 - Icône et logo Saito en vert. Saito Hub 1.0.3.
+- Installation possible dès PrestaShop 1.7.5 et PHP 7.1.
 
 ## [2.1.0] - 2026-12-11
 

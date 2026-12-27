@@ -57,7 +57,7 @@ $raw = rawurlencode(serialize([1 => '<p class="x">Livraison offerte</p>', 2 => '
 check('décodage infobanner', SaitoTopBarInfobannerImport::decode($raw), [1 => '<p>Livraison offerte</p>', 2 => 'Free shipping']);
 check('décodage vide', SaitoTopBarInfobannerImport::decode(''), []);
 check('décodage illisible', SaitoTopBarInfobannerImport::decode('%%pas-serialise'), []);
-check('objets refusés (allowed_classes=false)', is_object(@unserialize(serialize(new ArrayObject()), ['allowed_classes' => false])) && !(@unserialize(serialize(new ArrayObject()), ['allowed_classes' => false]) instanceof ArrayObject), true);
+check('objets refusés (allowed_classes=false)', @unserialize(serialize(new stdClass()), ['allowed_classes' => false]) instanceof stdClass, false);
 
 // --- Reprise de l'ancien module pmtopbar
 $legacy = SaitoTopBarLegacyImport::normalize([

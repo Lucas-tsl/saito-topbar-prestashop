@@ -5,7 +5,7 @@ où la note des avis clients (étoiles, note et phrase de réassurance) alterne 
 promotionnels. On passe d'une diapositive à l'autre avec les chevrons, d'un balayage au doigt, ou on
 laisse le défilement automatique.
 
-Compatible PrestaShop 1.7.6 à 8.x, PHP 7.4 à 8.3. Aucune dépendance JavaScript.
+Compatible PrestaShop 1.7.5 à 8.x, PHP 7.1 à 8.3. Aucune dépendance JavaScript.
 
 📖 **Documentation et captures : [lucas-troteseil.fr/saito/saito-topbar](https://lucas-troteseil.fr/saito/saito-topbar)**
 
@@ -51,8 +51,8 @@ Jusqu'à la version 1.0.2, le module s'appelait `pmtopbar`. Il a pris le nom `sa
 
 | | |
 |---|---|
-| PrestaShop | 1.7.6 à 8.x (testé sur 8.2.7) |
-| PHP | 7.4 à 8.3 (syntaxe et tests vérifiés par la CI sur 7.4, 8.1 et 8.3) |
+| PrestaShop | 1.7.5 à 8.x (testé sur 1.7.5.2, 1.7.7.5 et 8.2.9) |
+| PHP | 7.1 à 8.3 (syntaxe et tests vérifiés par la CI sur 7.1, 7.4, 8.1 et 8.3) |
 | Thème | tout thème qui appelle le hook `displayBanner` (Classic et dérivés) |
 | Dépendances | aucune : JavaScript natif, sans jQuery ni bibliothèque de carrousel |
 
@@ -150,7 +150,7 @@ php tests/run.php        # logique pure, sans PrestaShop
 python3 bin/build.py     # → dist/saitotopbar-<version>.zip (dossier saitotopbar/ prêt à installer)
 ```
 
-La CI (`.github/workflows/ci.yml`) vérifie la syntaxe PHP sur 7.4, 8.1 et 8.3, lance les tests, vérifie
+La CI (`.github/workflows/ci.yml`) vérifie la syntaxe PHP sur 7.1, 7.4, 8.1 et 8.3, lance les tests, vérifie
 le JavaScript, puis publie le zip en artefact.
 
 Pour publier une version :
