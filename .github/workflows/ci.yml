@@ -10,8 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        # 7.4 : minimum supporté ; 8.1 : PrestaShop 8 ; 8.3 : contrôle avant PrestaShop 9.
-        php: ['7.4', '8.1', '8.3']
+        # 7.1 : minimum supporté (PrestaShop 1.7.5) ; 8.1 : PrestaShop 8 ; 8.3 : contrôle avant PrestaShop 9.
+        php: ['7.1', '7.4', '8.1', '8.3']
     steps:
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2

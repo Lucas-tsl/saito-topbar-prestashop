@@ -4,7 +4,7 @@
  *
  * Une seule barre en haut du site qui alterne la note des avis clients (étoiles + note + texte)
  * et jusqu'à 4 messages promotionnels. Chevrons, balayage tactile, défilement automatique
- * accessible ; non fixe au défilement. Compatible PrestaShop 1.7.6 → 8.x.
+ * accessible ; non fixe au défilement. Compatible PrestaShop 1.7.5 → 8.x.
  *
  * Le module « infobanner » (Mink / Prestaddons) n'est pas modifié : à l'installation,
  * son message et sa couleur de fond sont repris comme message promo n° 1. Les réglages de
@@ -42,7 +42,7 @@ class SaitoTopBar extends Module
         $this->author_uri = self::AUTHOR_URL;
         $this->need_instance = 0;
         $this->bootstrap = true;
-        $this->ps_versions_compliancy = ['min' => '1.7.6.0', 'max' => _PS_VERSION_];
+        $this->ps_versions_compliancy = ['min' => '1.7.5.0', 'max' => _PS_VERSION_];
 
         parent::__construct();
 
