@@ -2,6 +2,11 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions [SemVer](https://semver.org/lang/fr/).
 
+## [2.1.2] - 2026-12-27
+
+### Corrigé
+- Tableau de bord Saito : sur PrestaShop 8, l'icône des boutons Réglages et Télécharger ne colle plus au texte. Saito Hub 1.0.4.
+
 ## [2.1.1] - 2026-12-27
 
 ### Modifié
