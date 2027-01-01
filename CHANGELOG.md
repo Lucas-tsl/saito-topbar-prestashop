@@ -2,7 +2,7 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions [SemVer](https://semver.org/lang/fr/).
 
-## [Non publié]
+## [2.1.3] - 2027-01-01
 
 ### Modifié
 - Nouvelle identité Saito : logo, icône du module et icône du menu. Saito Hub 1.0.5.
