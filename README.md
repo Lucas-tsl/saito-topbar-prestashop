@@ -1,3 +1,5 @@
+![Saito Top Bar](.github/banner.png)
+
 # Saito Top Bar pour PrestaShop
 
 Module PrestaShop de la famille Saito. Il remplace la top bar du thème par une seule barre défilante,
