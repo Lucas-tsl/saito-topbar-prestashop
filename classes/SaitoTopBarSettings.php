@@ -75,12 +75,45 @@ class SaitoTopBarSettings
         }
     }
 
-    /** Valeurs par défaut (multilingues recopiées dans chaque langue), complétées par $overrides. */
+    /**
+     * Textes par défaut en anglais (les autres langues reçoivent le français).
+     *
+     * @return array<string, string>
+     */
+    public static function englishDefaults()
+    {
+        return [
+            'RATING_TEXT' => 'Thousands of happy customers',
+            'RATING_TEXT_SHORT' => 'Happy customers',
+        ];
+    }
+
+    /**
+     * Valeur par défaut d'un champ multilingue, pour chaque langue de la boutique.
+     *
+     * @param string $name
+     * @param string $default
+     *
+     * @return array<int, string>
+     */
+    private static function langDefaults($name, $default)
+    {
+        $english = self::englishDefaults();
+        $values = [];
+        foreach (Language::getLanguages(false) as $lang) {
+            $isEnglish = in_array(strtolower($lang['iso_code']), ['en', 'gb'], true);
+            $values[(int) $lang['id_lang']] = $isEnglish && isset($english[$name]) ? $english[$name] : $default;
+        }
+
+        return $values;
+    }
+
+    /** Valeurs par défaut (multilingues remplies dans chaque langue), complétées par $overrides. */
     public static function installDefaults(array $overrides = [])
     {
         $values = [];
         foreach (self::fields() as $name => $def) {
-            $values[$name] = empty($def[2]) ? $def[1] : array_fill_keys(self::langIds(), $def[1]);
+            $values[$name] = empty($def[2]) ? $def[1] : self::langDefaults($name, $def[1]);
             if (isset($overrides[$name])) {
                 $values[$name] = is_array($values[$name])
                     ? array_replace($values[$name], array_intersect_key($overrides[$name], $values[$name]))
