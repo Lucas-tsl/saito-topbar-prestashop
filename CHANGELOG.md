@@ -2,6 +2,11 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions [SemVer](https://semver.org/lang/fr/).
 
+## [2.1.4]
+
+### Ajouté
+- Module disponible en anglais (`en` et `gb`), menu Saito compris. Rien ne change en français. Saito Hub 1.0.6. Les textes déjà enregistrés gardent leur langue.
+
 ## [2.1.3] - 2027-01-01
 
 ### Modifié
