@@ -37,7 +37,7 @@ class SaitoTopBar extends Module
     {
         $this->name = 'saitotopbar';
         $this->tab = 'front_office_features';
-        $this->version = '2.1.4';
+        $this->version = '2.1.5';
         $this->author = 'Lucas Troteseil';
         $this->author_uri = self::AUTHOR_URL;
         $this->need_instance = 0;
@@ -121,7 +121,9 @@ class SaitoTopBar extends Module
 
     public function getContent()
     {
-        return (new SaitoTopBarSettingsForm($this, $this->table, $this->identifier))->render();
+        $hub = saito_hub();
+
+        return (new SaitoTopBarSettingsForm($this, $this->table, $this->identifier))->render() . $hub::supportLink();
     }
 
     public function hookDisplayHeader($params)

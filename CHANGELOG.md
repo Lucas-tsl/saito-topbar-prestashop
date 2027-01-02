@@ -2,6 +2,11 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions [SemVer](https://semver.org/lang/fr/).
 
+## [2.1.5]
+
+### Ajouté
+- Lien « Offrir un café » en bas de l'écran de configuration, pour soutenir le développement. Saito Hub 1.0.7.
+
 ## [2.1.4]
 
 ### Ajouté
